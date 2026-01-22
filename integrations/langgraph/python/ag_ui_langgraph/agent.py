@@ -521,7 +521,8 @@ class LangGraphAgent:
             is_message_end_event = has_current_stream and not current_stream.get("tool_call_id") and not is_message_content_event
 
             if reasoning_data:
-                self.handle_thinking_event(reasoning_data)
+                for event in self.handle_thinking_event(reasoning_data):
+                    yield event
                 return
 
             if reasoning_data is None and self.active_run.get('thinking_process', None) is not None:
